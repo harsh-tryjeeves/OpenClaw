@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# SSH wrapper for imsg — runs imsg on the host Mac from inside Docker.
+# Docker connects to the host via host.docker.internal.
+# Requires:
+#   1. imsg installed on the host Mac (brew install steipete/tap/imsg)
+#   2. SSH key mounted into the container at /home/node/.ssh/id_ed25519
+#   3. Remote Login enabled on the Mac (System Settings → General → Sharing → Remote Login)
+#   4. Full Disk Access granted to imsg + Terminal/sshd on the Mac
+
+SSH_HOST="${IMSG_SSH_HOST:-harshgupta@host.docker.internal}"
+SSH_KEY="${IMSG_SSH_KEY:-/home/node/.ssh/id_ed25519}"
+IMSG_PATH="${IMSG_CLI_PATH:-/opt/homebrew/bin/imsg}"
+
+exec /usr/bin/ssh \
+  -o BatchMode=yes \
+  -o ConnectTimeout=10 \
+  -o StrictHostKeyChecking=no \
+  -o UserKnownHostsFile=/dev/null \
+  -o LogLevel=ERROR \
+  -i "$SSH_KEY" \
+  -T \
+  "$SSH_HOST" \
+  "$IMSG_PATH" "$@"

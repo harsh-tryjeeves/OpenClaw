@@ -1,0 +1,26 @@
+# Environment variables
+.env
+
+# Docker volumes
+openclaw-state/
+
+# Logs
+*.log
+logs/
+
+# Node modules (if any)
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OpenClaw state (if running locally)
+.openclaw/

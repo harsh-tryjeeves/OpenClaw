@@ -1,0 +1,70 @@
+{
+  // OpenClaw Gateway Configuration — Gemini-only POC
+
+  gateway: {
+    mode: "local",
+    bind: "lan",
+    port: 18789,
+    auth: {
+      mode: "token",
+    },
+    controlUi: {
+      allowInsecureAuth: true,
+    },
+  },
+
+  // Agent defaults
+  agents: {
+    defaults: {
+      workspace: "/home/node/.openclaw/workspace",
+      model: {
+        primary: "google/gemini-3-flash-preview",
+      },
+      models: {
+        "google/gemini-3-flash-preview": { alias: "gemini-flash" },
+        "google/gemini-3-pro-preview": { alias: "gemini-pro" },
+        "google/gemini-2.0-flash": { alias: "gemini-2" },
+      },
+    },
+  },
+
+  // Tools configuration
+  tools: {
+    web: {
+      search: {
+        enabled: true,
+        maxResults: 5,
+      },
+      fetch: {
+        enabled: true,
+      },
+    },
+  },
+
+  // Browser configuration (top-level, not under tools)
+  browser: {
+    headless: true,
+  },
+
+  // iMessage channel (via SSH to host Mac)
+  channels: {
+    imessage: {
+      enabled: true,
+      cliPath: "/home/node/.openclaw/scripts/imsg-ssh",
+      remoteHost: "harshgupta@host.docker.internal",
+      dbPath: "/Users/harshgupta/Library/Messages/chat.db",
+      includeAttachments: true,
+      dmPolicy: "open",
+      allowFrom: ["*"],
+      groupPolicy: "open",
+      groupAllowFrom: ["*"],
+      textChunkLimit: 4000,
+      mediaMaxMb: 16,
+    },
+  },
+
+  // Logging
+  logging: {
+    level: "info",
+  },
+}
